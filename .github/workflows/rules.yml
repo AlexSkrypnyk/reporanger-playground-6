@@ -1,0 +1,18 @@
+name: Rules
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  status-line:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check fake-claude.txt
+        run: |
+          if ! grep -qx 'Status: checked' fake-claude.txt; then
+            echo "::error file=fake-claude.txt::fake-claude.txt needs a line that reads exactly 'Status: checked'."
+            exit 1
+          fi
